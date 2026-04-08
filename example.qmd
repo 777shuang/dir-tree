@@ -6,6 +6,15 @@ filters:
 
 ## Heading
 
-This filter adds formatting to heading text.
+::: {.dir-tree}
 
-
+- root
+  - subdir1
+    - subsubdir1
+      - subsubsubdir1
+  - subdir2
+  - subdir3
+    - subsubdir2
+- root2
+  - subdir2
+:::

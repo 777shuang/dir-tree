@@ -1,13 +1,11 @@
 # Dir-tree Extension For Quarto
 
-_TODO_: Add a short description of your extension.
+This filter adds formatting to directory tree text.
 
 ## Installing
 
-_TODO_: Replace the `<github-organization>` with your GitHub organization.
-
 ```bash
-quarto add <github-organization>/dir-tree
+quarto add 777shuang/dir-tree
 ```
 
 This will install the extension under the `_extensions` subdirectory.
@@ -15,7 +13,34 @@ If you're using version control, you will want to check in this directory.
 
 ## Using
 
-_TODO_: Describe how to use your extension.
+Wrap the BulletList in a Div and add the ".dir-tree" attribute.
+
+```markdown
+::: {.dir-tree}
+
+- root
+  - subdir1
+    - subsubdir1
+      - subsubsubdir1
+  - subdir2
+  - subdir3
+    - subsubdir2
+- root2
+  - subdir2
+:::
+```
+↓
+```
+root
+├── subdir1
+│   ├── subsubdir1
+│   │   └── subsubsubdir1
+│   ├── subdir2
+│   └── subdir3
+│       └── subsubdir2
+└── root2
+    └── subdir2
+```
 
 ## Example
 
