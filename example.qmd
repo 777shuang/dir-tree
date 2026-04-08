@@ -1,0 +1,11 @@
+---
+title: "Dir-tree Example"
+filters:
+  - dir-tree
+---
+
+## Heading
+
+This filter adds formatting to heading text.
+
+
