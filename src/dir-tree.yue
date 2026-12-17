@@ -1,0 +1,59 @@
+has_value = (t, target) ->
+  for _, v in pairs t
+    return true if v == target
+  false
+
+add_table = (a, b) ->
+  table.move b, 1, #b, #a + 1, a
+
+process_list = (items, depth_states) ->
+  lines = {}
+  count = #items
+
+  for i, item in ipairs(items)
+    is_last = (i==count)
+
+    -- アイテム内の各要素（通常は Plain か Para）を処理
+    for block in *item
+      if block.tag == "BulletList"
+        -- 入れ子のリストがある場合は再帰
+        -- 現在の要素が最後なら、その下の階層では「│」を書かないよう true を渡す
+        depth_states[] = is_last
+        sub_lines = process_list(block.content, depth_states)
+        add_table(lines, sub_lines)
+        table.remove(depth_states) -- 戻るときに状態を破棄
+      else
+        name = pandoc.utils.stringify(block)
+
+        -- インデント部分の構築
+        prefix_tbl = [(if d then "    " else "│   ") for d in *depth_states]
+        prefix = table.concat(prefix_tbl)
+        connector = if is_last then "└── " else "├── "
+        lines[] = prefix..connector..name
+  return lines
+
+process_bullet_list = (el) ->
+  result_lines = {}
+  for root in *el.content
+    root_name = ""
+    sub_list = nil
+
+    for block in *root
+      if block.tag == "BulletList"
+        sub_list = block
+      else
+        root_name = pandoc.utils.stringify(block)
+
+    result_lines[] = root_name
+    if sub_list
+      add_table(result_lines, process_list(sub_list.content, {}))
+  return table.concat(result_lines, "\n")
+
+global Div = (el) ->
+  if el.classes and has_value(el.classes, "dir-tree")
+    lines = {}
+    for val in *el.content
+      if val.tag == "BulletList"
+        lines[] = process_bullet_list(val)
+    return pandoc.CodeBlock(table.concat(lines, "\n"))
+  return el

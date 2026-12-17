@@ -1,0 +1,7 @@
+return
+  build: true
+  reserve_line_number: true
+  reserve_comment: true
+  globals:
+    - "pandoc"
+    - "quarto"
